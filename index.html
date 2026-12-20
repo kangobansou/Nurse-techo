@@ -505,6 +505,22 @@ body.report-printing > *:not(#reportPrintArea){display:none!important;}
 body.report-printing #reportPrintArea{display:block!important;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:11pt;line-height:1.9;white-space:pre-wrap;padding:0;}
 @page{size:A4;margin:18mm;}
 }
+/* ===== 使い方モーダル（説明は別窓） ===== */
+.help-open-btn{background:#fff;border:1px solid var(--series-border);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:700;color:var(--series-primary-dark);cursor:pointer;font-family:inherit}
+#helpModal{display:none;position:fixed;inset:0;z-index:2000;background:rgba(20,35,30,.55);padding:14px;overflow-y:auto}
+#helpModal.open{display:block}
+.help-dialog{max-width:640px;margin:24px auto;background:#fff;border-radius:14px;padding:20px 20px 16px;box-shadow:0 8px 30px rgba(0,0,0,.25);line-height:1.7;font-size:.92rem}
+.help-dialog h2{margin:0 0 4px;font-size:1.15rem}
+.help-dialog h3{margin:16px 0 4px;font-size:1rem;color:var(--series-primary-dark);border-bottom:2px solid #e3efe9;padding-bottom:2px}
+.help-dialog p,.help-dialog li{margin:4px 0}
+.help-dialog ol,.help-dialog ul{margin:4px 0;padding-left:22px}
+.help-dialog .small{font-size:.8rem;color:#666}
+.help-close-btn{display:block;width:100%;margin-top:18px;padding:14px;font-size:1rem;background:var(--series-primary);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit}
+.help-warn{background:#fff3cd;border:1px solid #e0a800;border-radius:8px;padding:10px 12px;color:#664d03}
+.help-details{border:1px solid var(--series-border);border-radius:8px;padding:8px 10px;margin:0 0 .8rem;background:#fff}
+.help-details summary{font-weight:700;cursor:pointer;font-size:.82rem;color:var(--series-primary-dark)}
+.help-details div{font-size:.78rem;color:var(--mid-gray);line-height:1.8;margin-top:.5rem}
+@media print{#helpModal,.help-open-btn{display:none!important}}
 </style>
 
 <style>
@@ -534,7 +550,7 @@ h1{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<header class="series-header"><a class="series-brand" href="https://kangobansou.github.io/" title="トップ（ハブ）へ戻る">🩺 看護実習サポート</a><nav class="series-nav"><a class="series-nav-link" href="https://kangobansou.github.io/14koumoku/">14項目</a><a class="series-nav-link active" href="https://kangobansou.github.io/Nurse-techo/">ナース手帖</a><a class="series-nav-link" href="https://kangobansou.github.io/kanrenzu/">関連図</a><a class="series-nav-link" href="https://kangobansou.github.io/matome/">まとめ</a><a class="series-nav-link" href="https://kangobansou.github.io/Shinzo/Shinzo.html">心電図</a><a class="series-nav-link" href="https://kangobansou.github.io/">🏠 ハブ</a></nav></header>
+<header class="series-header"><a class="series-brand" href="https://masayukiosato-ops.github.io/" title="トップ（ハブ）へ戻る">🩺 看護実習サポート</a><nav class="series-nav"><a class="series-nav-link" href="https://masayukiosato-ops.github.io/14koumoku/">14項目</a><a class="series-nav-link active" href="https://masayukiosato-ops.github.io/Nurse-techo/">ナース手帖</a><a class="series-nav-link" href="https://masayukiosato-ops.github.io/kanrenzu/">関連図</a><a class="series-nav-link" href="https://masayukiosato-ops.github.io/matome/">まとめ</a><a class="series-nav-link" href="https://masayukiosato-ops.github.io/Shinzo/Shinzo.html">心電図</a><a class="series-nav-link" href="https://masayukiosato-ops.github.io/">🏠 ハブ</a><button type="button" class="help-open-btn" onclick="openHelp()">？ 使い方</button></nav></header>
 
 
 <header>
@@ -643,13 +659,13 @@ h1{overflow-wrap:anywhere}
         </div>
       </div>
 
-      <div role="alert" style="margin:0 0 12px;padding:10px 14px;background:#fff3cd;border:1px solid #e0a800;border-radius:8px;color:#664d03;font-size:13px;line-height:1.6;">⚠️ 患者さんを特定できる情報（氏名・ID等）は入力しないでください。入力内容はAI分析のためGoogle（Gemini）へ送信されます。<br>OK例：「70代男性、肺炎で入院中、退院調整中」／NG例：氏名・生年月日・病院名・病棟名・入院日、珍しい疾患＋職種＋家族構成など、組み合わせで特定できる情報。<br>使用前に学校・実習先の生成AI利用規定を確認してください。許可されていない場合はAI機能を使わず、入力・整理機能のみ使ってください。</div>
+      <div role="alert" style="margin:0 0 12px;padding:10px 14px;background:#fff3cd;border:1px solid #e0a800;border-radius:8px;color:#664d03;font-size:13px;line-height:1.6;">⚠️ 患者さんを特定できる情報は入力しないでください（AI使用時はGoogleへ送信されます）。OK例「70代男性、肺炎で入院中」／NG例：氏名・病院名・入院日など。学校・実習先のAI規定も確認を。詳しくは <button type="button" class="help-open-btn" onclick="openHelp()">？ 使い方</button></div>
       <!-- 基本情報 -->
       <div class="card">
         <div class="card-title"><div class="card-title-dot"></div>基本情報</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
           <button type="button" onclick="importFrom14Koumoku()" style="padding:8px 14px;background:#0288d1;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">📥 14項目ツールから患者情報を引用</button>
-          <span style="font-size:.78rem;color:#888;align-self:center;">年齢・疾患・既往歴・経過と、未充足・部分充足（潜在的未充足）項目の観察ポイントを取り込みます（同じブラウザの場合）</span>
+          <span style="font-size:.78rem;color:#888;align-self:center;">（同じブラウザの場合。取り込む内容は「？ 使い方」へ）</span>
         </div>
         <div class="form-row cols-3">
           <div class="form-group">
@@ -758,7 +774,7 @@ h1{overflow-wrap:anywhere}
                 </button>
               </div>
             </div>
-            <div style="font-size:.74rem;color:var(--mid-gray);margin-bottom:.8rem;">患者情報・S・Oを入力後に「分析する」を押すと、発達段階・疾患・SOをもとにアセスメントの視点を提示します。</div>
+            <div style="font-size:.74rem;color:var(--mid-gray);margin-bottom:.8rem;">患者情報・S・Oの入力後に「分析する」で、アセスメントの視点を提示します。</div>
             <div class="ai-result" id="aiResult"><span class="ai-placeholder">ここに分析結果が表示されます</span></div>
             <div style="font-size:.74rem;color:var(--mid-gray);margin-top:.6rem;">AIの出力は、考える順番を示す参考例です。丸写しせず、自分の言葉で書き直してください。根拠が自分の観察と合っているか、必ず確かめてください。</div>
           </div>
@@ -785,7 +801,7 @@ h1{overflow-wrap:anywhere}
                 </button>
               </div>
             </div>
-            <div style="font-size:.74rem;color:var(--mid-gray);margin-bottom:.8rem;">アセスメントをもとに、看護診断候補（PES方式、2〜3個）→優先順位と理由→長期・短期目標（RUMBA）→OP・TP・EP・評価基準の計画案を提案します。結果は「計画欄へ取り込む」で下の計画・実施・評価欄へ移せます（確認のうえ、既存入力には追記します）。</div>
+            <div style="font-size:.74rem;color:var(--mid-gray);margin-bottom:.8rem;">アセスメントから看護診断候補→目標→OP・TP・EPの計画案を提案します。「計画欄へ取り込む」で下の欄へ移せます（既存入力には追記）。</div>
             <div class="ai-result" id="aiPlanResult"><span class="ai-placeholder">ここにプラン提案が表示されます</span></div>
             <div style="font-size:.74rem;color:var(--mid-gray);margin-top:.6rem;">AIの出力は、考える順番を示す参考例です。丸写しせず、自分の言葉で書き直してください。根拠が自分の観察と合っているか、必ず確かめてください。</div>
           </div>
@@ -800,9 +816,10 @@ h1{overflow-wrap:anywhere}
       <!-- 計画・実施・評価 -->
       <div class="card">
         <div class="card-title"><div class="card-title-dot"></div>計画・実施・評価（任意入力）</div>
-        <div style="font-size:.78rem;color:var(--mid-gray);line-height:1.8;margin-bottom:.8rem;">
-          <strong>目標の型：</strong>長期目標は数週間以降、短期目標は数時間〜数日以内。患者さんの行動で「○日までに、○○できる」と書きます。RUMBA（現実的・理解できる・測定できる・行動できる・達成できる）に沿い、「述べる」「実施する」「実演する」など測定可能な動詞を使い、「大きい」「普通」など人によって理解が異なる表現は避けましょう。
-        </div>
+        <details class="help-details">
+          <summary>目標の書き方（長期・短期とRUMBA）</summary>
+          <div><strong>目標の型：</strong>長期目標は数週間以降、短期目標は数時間〜数日以内。患者さんの行動で「○日までに、○○できる」と書きます。RUMBA（現実的・理解できる・測定できる・行動できる・達成できる）に沿い、「述べる」「実施する」「実演する」など測定可能な動詞を使い、「大きい」「普通」など人によって理解が異なる表現は避けましょう。</div>
+        </details>
         <div class="form-group"><label>看護診断（PES：「Eに関連するP…S」）</label><textarea id="peDiagnosis" rows="3" placeholder="例：体重増加時の対応についての知識不足に関連する体液量過剰…夜間の呼吸困難、3日で2kgの体重増加、下腿浮腫"></textarea></div>
         <div class="form-row cols-2">
           <div class="form-group"><label>共同問題（医師と共同で解決する問題）</label><textarea id="peCommon" rows="2"></textarea></div>
@@ -816,10 +833,11 @@ h1{overflow-wrap:anywhere}
         <div class="form-group"><label>TP（援助計画）</label><textarea id="peTP" rows="3" placeholder="5W1Hで具体的に"></textarea></div>
         <div class="form-group"><label>EP（教育計画）</label><textarea id="peEP" rows="3" placeholder="5W1Hで具体的に。患者さんのニードや好みを取り入れて"></textarea></div>
         <div class="form-group"><label>評価基準（目標の到達をどう判定するか）</label><textarea id="peEvalCriteria" rows="2"></textarea></div>
-        <div style="font-size:.78rem;color:var(--mid-gray);line-height:1.8;margin:.8rem 0;">
-          <strong>実施の5ステップ：</strong>①経時的アセスメントで変化を確かめる ②変化がなければ計画どおり実施 ③変化があれば再アセスメントして計画を修正して実施 ④実施したケアを記録 ⑤報告（申し送り）。<br>
-          <strong>評価の6ステップ：</strong>①目標の到達レベルを判断 ②達成／③一部達成／④未到達の要因を明らかにする ⑤目標の妥当性を判断し計画を修正 ⑥新たな問題を含め、継続・終結・修正を判断する。
-        </div>
+        <details class="help-details" style="margin-top:.8rem;">
+          <summary>実施の5ステップ・評価の6ステップ</summary>
+          <div><strong>実施の5ステップ：</strong>①経時的アセスメントで変化を確かめる ②変化がなければ計画どおり実施 ③変化があれば再アセスメントして計画を修正して実施 ④実施したケアを記録 ⑤報告（申し送り）。<br>
+          <strong>評価の6ステップ：</strong>①目標の到達レベルを判断 ②達成／③一部達成／④未到達の要因を明らかにする ⑤目標の妥当性を判断し計画を修正 ⑥新たな問題を含め、継続・終結・修正を判断する。</div>
+        </details>
         <div class="form-group"><label>実施結果（患者さんの変化・経時的アセスメント）</label><textarea id="peImplementation" rows="3" placeholder="実施直前の状態の変化、実施したケア、患者さんの反応を記録します"></textarea></div>
         <div class="form-row cols-2">
           <div class="form-group"><label>評価結論</label><select id="peEvalConclusion"><option value="">選択してください</option><option>解決</option><option>一部解決</option><option>未解決</option><option>新たな問題</option></select></div>
@@ -921,7 +939,42 @@ h1{overflow-wrap:anywhere}
 
 <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
+<div id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" onclick="if(event.target===this)closeHelp()">
+<div class="help-dialog">
+<h2 id="helpTitle">？ ナース手帖の使い方</h2>
+<p class="small">初めての方へ。あとからでも上の「？ 使い方」ボタンで開けます。APIキーがなくても記録の入力・保存はできます（AI支援には「AI設定」でGeminiのAPIキーが必要です）。</p>
+<h3>3ステップで使う</h3>
+<ol>
+<li><b>日々の記録・SOAP：</b>「新規記録」で基本情報・患者情報を入れ、S（患者・家族の言葉）・O（バイタル・フィジカル・その他）を記録します。Aタブの「分析する」でAIがアセスメントの視点を提示するので、自分の言葉でAを書きます。Pタブの「プランを提案」は「計画欄へ取り込む」で下の計画欄へ移せます。振り返りまで書いて「記録を保存」。入力途中は自動保存され、次に開いたとき復元されます。<br>14項目ツールで分析済みなら、基本情報の「📥 14項目ツールから患者情報を引用」で年齢・疾患・既往歴・経過と、未充足・部分充足（潜在的未充足）項目の観察ポイントを取り込めます（同じブラウザの場合）。</li>
+<li><b>計画・実施・評価：</b>新規記録の下部（任意入力）です。看護診断（PES）・共同問題・優先順位の理由・長期／短期目標・OP／TP／EP・評価基準、実施結果、評価結論と次の判断を書きます。目標の書き方と実施・評価のステップは、その欄の見出しを開くと確認できます。</li>
+<li><b>レポート作成と連携：</b>保存した記録を一覧から開き、「📄 レポート」でA4一枚（800〜1,100文字が目安）の文章にできます。<b>レポートはアセスメントのみで、看護計画は含みません</b>（患者概要／情報／アセスメント／学びと今後の課題）。「✨ AIで文章化」「テンプレートに戻す」から直して、コピー・TXT保存・印刷ができます。記録の詳細からは関連図・14項目・まとめへ送ったり、TXTで書き出したりできます（一覧の「全件エクスポート」も使えます）。</li>
+</ol>
+<h3>大事な約束</h3>
+<div class="help-warn">
+<ul>
+<li><b>患者さんを特定できる情報は入力しない。</b>OK例：「70代男性、肺炎で入院中、退院調整中」／NG例：氏名・生年月日・病院名・病棟名・入院日、珍しい疾患＋職種＋家族構成など組み合わせで特定できる情報。</li>
+<li>入力内容はAI分析のためGoogle（Gemini）へ送信されます。APIキーはこのブラウザ内にだけ保存されます。</li>
+<li><b>AIの出力は、考える順番を示す参考例です。丸写しせず、自分の言葉で書き直してください。</b>根拠が自分の観察と合っているか、必ず確かめてください。</li>
+<li>使用前に学校・実習先の生成AI利用規定を確認してください。許可されていない場合はAI機能を使わず、入力・整理機能のみ使ってください。学校・指導者の指示がある場合はそちらに従ってください。</li>
+</ul>
+</div>
+<h3>困ったとき</h3>
+<ul>
+<li>AIが動かない：「AI設定」でAPIキーを入れ、「接続テスト」で確認してください。通信環境も見直してください。キーがなくても入力・保存はできます。</li>
+<li>入力途中が消えた：自動保存された下書きは次に開いたとき復元されます（保存済みの記録を編集している間は下書き保存されません）。記録はこのブラウザ内に保存されるので、機種変更やブラウザのデータ削除に備えてTXT・全件エクスポートで控えを残してください。</li>
+<li>14項目から引用できない：同じブラウザで、先に14項目ツールで分析してください。連携先へ送ったあとは、相手のツールで引用ボタンを押してください。</li>
+<li>レポートに計画が入らない：仕様です。レポートはアセスメントのみで、看護計画は含みません。計画は記録の詳細やTXTで確認してください。</li>
+</ul>
+<button type="button" class="help-close-btn" id="helpCloseBtn" onclick="closeHelp()">閉じる</button>
+</div>
+</div>
+
 <script>
+const HELP_SEEN_KEY='nurse_techo_help_seen_v1';
+function openHelp(){var m=document.getElementById('helpModal');if(m){m.classList.add('open');var b=document.getElementById('helpCloseBtn');if(b)b.focus();}}
+function closeHelp(){var m=document.getElementById('helpModal');if(m)m.classList.remove('open');try{localStorage.setItem(HELP_SEEN_KEY,'1');}catch(e){}}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeHelp();});
+document.addEventListener('DOMContentLoaded',function(){var seen=false;try{seen=localStorage.getItem(HELP_SEEN_KEY)==='1';}catch(e){}if(!seen)openHelp();});
 let records = [];
 try { const _r = JSON.parse(localStorage.getItem('nurseRecords3') || '[]'); records = Array.isArray(_r) ? _r : []; }
 catch(e) { records = []; setTimeout(function(){ try{showToast('保存データが破損していたため、記録を読み込めませんでした');}catch(_){} }, 500); }
@@ -2002,7 +2055,7 @@ function sendRecordToKanrenzu(id){
   catch(e) { showToast('関連図ツールへの送信に失敗しました: ' + (e && e.message ? e.message : e)); return; }
   showToast('関連図ツールへ送信しました ✓');
   if (confirm('この記録を関連図ツールへ送りました。\n関連図ツールを別タブで開きますか？（開いたら「📔 ナース手帖から引用」を押してください）')) {
-    window.open('https://kangobansou.github.io/kanrenzu/', '_blank');
+    window.open('https://masayukiosato-ops.github.io/kanrenzu/', '_blank');
   }
 }
 
@@ -2025,7 +2078,7 @@ function sendRecordTo14k(id){
   catch(e) { showToast('14項目ツールへの送信に失敗しました: ' + (e && e.message ? e.message : e)); return; }
   showToast('14項目ツールへ送信しました ✓');
   if (confirm('この記録を14項目ツールへ送りました（再アセスメント用）。\n14項目ツールを別タブで開きますか？')) {
-    window.open('https://kangobansou.github.io/14koumoku/', '_blank');
+    window.open('https://masayukiosato-ops.github.io/14koumoku/', '_blank');
   }
 }
 
@@ -2036,7 +2089,7 @@ function sendRecordToMatome(id){
   catch(e) { showToast('まとめツールへの送信に失敗しました: ' + (e && e.message ? e.message : e)); return; }
   showToast('まとめツールへ送信しました ✓');
   if (confirm('この記録をまとめ（リフレクション）ツールへ送りました。\nまとめツールを別タブで開きますか？（開いたら「📔 ナース手帖の記録から材料を取り込む」を押してください）')) {
-    window.open('https://kangobansou.github.io/matome/', '_blank');
+    window.open('https://masayukiosato-ops.github.io/matome/', '_blank');
   }
 }
 
