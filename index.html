@@ -548,9 +548,58 @@ h1{overflow-wrap:anywhere}
   .app-header h1{font-size:19px}
 }
 </style>
+<style>
+/* design-prototype-v2: 共通モダンデザイン＋API欄位置調整 */
+:root{--modern-bg:#f7faf9;--modern-surface:#fff;--modern-surface2:#f3f7f5;--modern-border:rgba(15,118,110,.10);--modern-text:#16211e;--modern-text2:#4c5d57;--modern-text3:#84948e;--modern-shadow:0 10px 30px rgba(15,60,55,.08);--modern-shadow-lg:0 16px 40px rgba(15,60,55,.13)}
+body{background:radial-gradient(1000px 440px at 50% -160px,rgba(45,212,191,.16),transparent 65%),linear-gradient(180deg,#fbfdfc,#f3f7f5)!important;color:var(--modern-text)}
+.series-header{background:rgba(255,255,255,.78)!important;backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid rgba(15,118,110,.10);box-shadow:0 8px 24px rgba(15,60,55,.07);height:auto!important;min-height:0!important}
+.series-nav-link,.help-open-btn{border:1px solid transparent!important;background:rgba(241,245,244,.9)!important;border-radius:999px!important;padding:6px 14px!important}
+.series-nav-link:hover{border-color:rgba(13,148,136,.35)!important}
+.series-nav-link.active{background:linear-gradient(135deg,#14b8a6,#0f766e)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 18px rgba(13,148,136,.30)}
+button{border-radius:999px}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea,select{background:#f3f6f5;border:1.5px solid transparent;border-radius:14px;outline:none}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):focus,textarea:focus,select:focus{background:#fff;border-color:#2dd4bf;box-shadow:0 0 0 4px rgba(45,212,191,.18)}
+.help-dialog{border-radius:24px!important;padding:26px!important;box-shadow:0 24px 60px rgba(15,60,55,.25)!important}
+.help-close-btn{border-radius:999px!important;padding:15px!important;background:linear-gradient(135deg,#14b8a6,#0f766e)!important;color:#fff!important;box-shadow:0 10px 22px rgba(13,148,136,.28)}
+.api-prominent{outline:2px solid rgba(20,184,166,.55)!important;outline-offset:2px;box-shadow:0 14px 34px rgba(13,148,136,.20)!important}
+.api-at-bottom{margin-top:28px!important;margin-bottom:36px!important}
+.api-key-banner{max-width:920px;margin:16px auto;padding:16px 20px;background:rgba(255,255,255,.92);border:2px solid rgba(20,184,166,.55);border-radius:20px;box-shadow:0 14px 34px rgba(13,148,136,.20);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px;line-height:1.6}
+.api-key-banner button{background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff;border:0;padding:11px 20px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(13,148,136,.28)}
+@media(max-width:680px){.api-key-banner{margin:14px}.help-dialog{padding:20px!important}}
+
+/* design-prototype-v2: ナース手帖（緑アクセント、意味色保持） */
+header:not(.series-header){background:transparent!important;color:var(--modern-text)!important;border-bottom:none!important;height:auto!important;min-height:0!important;box-shadow:none!important}
+.logo-mark{background:linear-gradient(145deg,#22c55e,#15803d)!important;border-radius:14px!important;box-shadow:0 8px 20px rgba(22,163,74,.30)}
+.logo-text{color:var(--modern-text)!important}.logo-sub,.header-date{color:var(--modern-text2)!important}
+.app{gap:18px}.sidebar{background:rgba(255,255,255,.82)!important;border:1px solid var(--modern-border)!important;border-radius:24px!important;box-shadow:var(--modern-shadow)}
+.nav-item{border-radius:999px!important}.nav-item.active{background:linear-gradient(135deg,#22c55e,#15803d)!important;color:#fff!important;box-shadow:0 8px 18px rgba(22,163,74,.28)}
+.bottom-nav{background:rgba(255,255,255,.85)!important;backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border-top:1px solid var(--modern-border)!important;box-shadow:0 -8px 24px rgba(15,60,55,.08)}
+.bnav-item.active{color:#15803d!important}
+.page-title{color:var(--modern-text)!important;letter-spacing:.01em}.page-sub{color:var(--modern-text2)!important}
+.card,.stat-card,.detail-box{border:none!important;border-radius:24px!important;box-shadow:var(--modern-shadow)!important;background:#fff!important}
+.card{padding:24px!important;margin-bottom:18px!important}
+.card-title{color:var(--modern-text)!important;border-bottom:none!important}
+.card-title-dot{background:linear-gradient(145deg,#22c55e,#15803d)!important;box-shadow:0 4px 10px rgba(22,163,74,.35)}
+.btn{border-radius:999px!important}.btn-primary{background:linear-gradient(135deg,#22c55e,#15803d)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 10px 22px rgba(22,163,74,.28)}
+.btn-outline{background:#f1f5f4!important;border:1px solid transparent!important;color:var(--modern-text2)!important}
+.btn-ai{background:linear-gradient(135deg,#14b8a6,#0f766e)!important;color:#fff!important;box-shadow:0 10px 22px rgba(13,148,136,.28)}
+.soap-tabs{background:#eef3f1!important;border:none!important;border-radius:999px!important;padding:5px!important;gap:4px}
+.soap-tab{border:none!important;border-radius:999px!important;background:transparent!important}
+.soap-tab.active{background:#fff!important;color:#15803d!important;box-shadow:0 4px 14px rgba(15,60,55,.10)}
+.soap-box,.ai-box{border:none!important;border-radius:20px!important;box-shadow:var(--modern-shadow)!important;background:#fff!important}
+.ai-card{border:1.5px solid transparent!important;border-radius:20px!important;background:#f3f7f5!important}
+.ai-card.active{border-color:#22c55e!important;background:#fff!important;box-shadow:var(--modern-shadow)}
+.api-key-group input{border-radius:999px!important;padding-left:16px!important}
+.modal{border-radius:24px!important;box-shadow:0 24px 60px rgba(15,60,55,.25)!important}
+.install-banner{border:none!important;border-radius:20px!important;box-shadow:var(--modern-shadow)!important;background:rgba(255,255,255,.92)!important}
+@media(max-width:680px){.card{padding:20px!important;border-radius:20px!important}.main{padding-bottom:96px!important}}
+
+</style>
+<style>@media print{.api-prominent,.api-at-bottom,.api-key-banner{display:none!important}}
+</style>
 </head>
 <body>
-<header class="series-header"><a class="series-brand" href="https://masayukiosato-ops.github.io/" title="トップ（ハブ）へ戻る">🩺 看護実習サポート</a><nav class="series-nav"><a class="series-nav-link" href="https://masayukiosato-ops.github.io/14koumoku/">14項目</a><a class="series-nav-link active" href="https://masayukiosato-ops.github.io/Nurse-techo/">ナース手帖</a><a class="series-nav-link" href="https://masayukiosato-ops.github.io/kanrenzu/">関連図</a><a class="series-nav-link" href="https://masayukiosato-ops.github.io/matome/">まとめ</a><a class="series-nav-link" href="https://masayukiosato-ops.github.io/Shinzo/Shinzo.html">心電図</a><a class="series-nav-link" href="https://masayukiosato-ops.github.io/">🏠 ハブ</a><button type="button" class="help-open-btn" onclick="openHelp()">？ 使い方</button></nav></header>
+<header class="series-header"><a class="series-brand" href="https://kangobansou.github.io/" title="トップ（ハブ）へ戻る">🩺 看護実習サポート</a><nav class="series-nav"><a class="series-nav-link" href="https://kangobansou.github.io/14koumoku/">14項目</a><a class="series-nav-link active" href="https://kangobansou.github.io/Nurse-techo/">ナース手帖</a><a class="series-nav-link" href="https://kangobansou.github.io/kanrenzu/">関連図</a><a class="series-nav-link" href="https://kangobansou.github.io/matome/">まとめ</a><a class="series-nav-link" href="https://kangobansou.github.io/Shinzo/Shinzo.html">心電図</a><a class="series-nav-link" href="https://kangobansou.github.io/">🏠 ハブ</a><button type="button" class="help-open-btn" onclick="openHelp()">？ 使い方</button></nav></header>
 
 
 <header>
@@ -2055,7 +2104,7 @@ function sendRecordToKanrenzu(id){
   catch(e) { showToast('関連図ツールへの送信に失敗しました: ' + (e && e.message ? e.message : e)); return; }
   showToast('関連図ツールへ送信しました ✓');
   if (confirm('この記録を関連図ツールへ送りました。\n関連図ツールを別タブで開きますか？（開いたら「📔 ナース手帖から引用」を押してください）')) {
-    window.open('https://masayukiosato-ops.github.io/kanrenzu/', '_blank');
+    window.open('https://kangobansou.github.io/kanrenzu/', '_blank');
   }
 }
 
@@ -2078,7 +2127,7 @@ function sendRecordTo14k(id){
   catch(e) { showToast('14項目ツールへの送信に失敗しました: ' + (e && e.message ? e.message : e)); return; }
   showToast('14項目ツールへ送信しました ✓');
   if (confirm('この記録を14項目ツールへ送りました（再アセスメント用）。\n14項目ツールを別タブで開きますか？')) {
-    window.open('https://masayukiosato-ops.github.io/14koumoku/', '_blank');
+    window.open('https://kangobansou.github.io/14koumoku/', '_blank');
   }
 }
 
@@ -2089,7 +2138,7 @@ function sendRecordToMatome(id){
   catch(e) { showToast('まとめツールへの送信に失敗しました: ' + (e && e.message ? e.message : e)); return; }
   showToast('まとめツールへ送信しました ✓');
   if (confirm('この記録をまとめ（リフレクション）ツールへ送りました。\nまとめツールを別タブで開きますか？（開いたら「📔 ナース手帖の記録から材料を取り込む」を押してください）')) {
-    window.open('https://masayukiosato-ops.github.io/matome/', '_blank');
+    window.open('https://kangobansou.github.io/matome/', '_blank');
   }
 }
 
@@ -2292,6 +2341,26 @@ setTimeout(cleanup, 1000);
   });
   window.addEventListener('pagehide', save);
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden') save(); });
+})();
+</script>
+<script>
+/* design-prototype-v2: APIキー未入力時のみ上部に案内（入力済みはAI設定内のみで邪魔しない） */
+(function(){
+  function hasKey(){ try{ return !!(localStorage.getItem('gemini_api_key')||'').trim(); }catch(e){ return false; } }
+  function evaluate(){
+    var old=document.getElementById('apiKeyBanner'); if(old) old.remove();
+    if(hasKey()) return;
+    var list=document.getElementById('page-list'); if(!list) return;
+    var b=document.createElement('div'); b.id='apiKeyBanner'; b.className='api-key-banner';
+    b.innerHTML='<span>🔑 <b>Gemini APIキーが未設定です。</b>AI支援を使うには、まずキーを設定してください（4ツール共通）。</span>';
+    var btn=document.createElement('button'); btn.type='button'; btn.textContent='AI設定を開く';
+    btn.addEventListener('click',function(){ if(typeof nav==='function') nav('settings'); });
+    b.appendChild(btn); list.insertBefore(b,list.firstChild);
+  }
+  var input=document.getElementById('apiKeyInput');
+  if(input) input.addEventListener('blur',function(){ setTimeout(evaluate,150); });
+  window.addEventListener('storage',function(e){ if(e.key==='gemini_api_key') evaluate(); });
+  evaluate();
 })();
 </script>
 </body>
