@@ -709,6 +709,32 @@ header:not(.series-header){background:transparent!important;color:var(--modern-t
       </div>
 
       <div role="alert" style="margin:0 0 12px;padding:10px 14px;background:#fff3cd;border:1px solid #e0a800;border-radius:8px;color:#664d03;font-size:13px;line-height:1.6;">⚠️ 患者さんを特定できる情報は入力しないでください（AI使用時はGoogleへ送信されます）。OK例「70代男性、肺炎で入院中」／NG例：氏名・病院名・入院日など。学校・実習先のAI規定も確認を。詳しくは <button type="button" class="help-open-btn" onclick="openHelp()">？ 使い方</button></div>
+      <div style="display:flex;gap:8px;margin:12px 0;">
+        <button type="button" id="ntModeEasyBtn" onclick="ntSetMode('easy')" style="flex:1;padding:12px;border-radius:10px;border:2px solid #0a7a6a;background:#0a7a6a;color:#fff;font-weight:700;cursor:pointer;">かんたん入力</button>
+        <button type="button" id="ntModeDetailBtn" onclick="ntSetMode('detail')" style="flex:1;padding:12px;border-radius:10px;border:2px solid #0a7a6a;background:#fff;color:#0a7a6a;font-weight:700;cursor:pointer;">項目ごと入力</button>
+        <button type="button" id="ntModeChatBtn" onclick="ntSetMode('chat')" style="flex:1;padding:12px;border-radius:10px;border:2px solid #0a7a6a;background:#fff;color:#0a7a6a;font-weight:700;cursor:pointer;">対話で入力</button>
+      </div>
+      <div id="ntEasySection" class="card">
+        <div class="card-title"><div class="card-title-dot"></div>かんたん入力</div>
+        <p style="font-size:13px;line-height:1.7;color:#445;">思いつくまま書いてください。「✨ AIで記録欄に振り分ける」を押すと、基本情報とS・Oの欄に仕分けされます。A（アセスメント）とP（プラン）は、自分の言葉で書く場所なので空のまま残します。</p>
+        <div class="form-group"><label>基本情報（性別・年齢・疾患・今日のテーマなど）</label>
+        <textarea id="ntEasyBasic" rows="3" placeholder="例：性別：女性　年齢：70代　疾患：大腸がん術後3日目　テーマ：術後観察"></textarea></div>
+        <div class="form-group"><label>今日の様子（自由入力）</label>
+        <textarea id="ntEasyFree" rows="6" placeholder="例：「昨夜は痛みで眠れなかった」と訴え。BP128/76、体温37.2℃、SpO2 97%。食事5割。離床は介助で実施…"></textarea></div>
+        <button type="button" id="ntEasySortBtn" onclick="ntSortEasy()" style="width:100%;padding:14px;border:none;border-radius:10px;background:#0a7a6a;color:#fff;font-weight:700;cursor:pointer;">✨ AIで記録欄に振り分ける</button>
+        <div id="ntEasyStatus" style="font-size:13px;margin-top:8px;line-height:1.6;"></div>
+      </div>
+      <div id="ntChatSection" class="card" style="display:none;">
+        <div class="card-title"><div class="card-title-dot"></div>対話で入力</div>
+        <div id="ntChatLog" style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;padding:4px;"></div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <input id="ntChatInput" type="text" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:10px;" placeholder="答えを入力（分からなければ空で次へ）" onkeydown="if(event.key==='Enter')ntChatAnswer()">
+          <button type="button" onclick="ntChatVoice()" title="音声入力" style="padding:10px 14px;border-radius:10px;border:1px solid #0a7a6a;background:#fff;cursor:pointer;">🎤</button>
+          <button type="button" onclick="ntChatAnswer()" style="padding:10px 16px;border:none;border-radius:10px;background:#0a7a6a;color:#fff;font-weight:700;cursor:pointer;">次へ</button>
+        </div>
+        <div id="ntChatStatus" style="font-size:13px;margin-top:8px;line-height:1.6;"></div>
+      </div>
+      <div id="ntDetailSection" style="display:none;">
       <!-- 基本情報 -->
       <div class="card">
         <div class="card-title"><div class="card-title-dot"></div>基本情報</div>
@@ -913,6 +939,7 @@ header:not(.series-header){background:transparent!important;color:var(--modern-t
         </div>
       </div>
 
+      </div>
       <div class="form-actions">
         <button class="btn btn-outline" onclick="cancelForm()">キャンセル</button>
         <button class="btn btn-primary" onclick="saveRecord()">記録を保存</button>
@@ -1776,6 +1803,73 @@ async function testConnection() {
 // ===== AI呼び出し関数（Gemini専用） =====
 // キーはURLに載せず x-goog-api-key ヘッダで送る（公式の標準方式）。
 // AbortControllerで60秒タイムアウトし、途中切れ・空・非JSONを日本語で知らせる。
+
+function ntSetMode(mode){
+  var secs={easy:document.getElementById('ntEasySection'),detail:document.getElementById('ntDetailSection'),chat:document.getElementById('ntChatSection')};
+  var btns={easy:document.getElementById('ntModeEasyBtn'),detail:document.getElementById('ntModeDetailBtn'),chat:document.getElementById('ntModeChatBtn')};
+  Object.keys(secs).forEach(function(k){if(secs[k])secs[k].style.display=(k===mode?'':'none');if(btns[k]){btns[k].style.background=(k===mode?'#0a7a6a':'#fff');btns[k].style.color=(k===mode?'#fff':'#0a7a6a');}});
+  if(mode==='chat'&&!ntChatStarted)ntStartChat();
+}
+async function ntSortEasy(){
+  var st=document.getElementById('ntEasyStatus');
+  var basic=document.getElementById('ntEasyBasic').value.trim();
+  var free=document.getElementById('ntEasyFree').value.trim();
+  if(!basic&&!free){st.textContent='基本情報か今日の様子を入力してください。';return;}
+  var btn=document.getElementById('ntEasySortBtn');btn.disabled=true;st.textContent='振り分け中です…';
+  var fields=['inputTitle','inputAge','gender','inputHistory','inputDisease','inputAdmission','soapS','soapVital','soapPhysical','soapO','inputLearning','inputIssue'];
+  var prompt='看護学生の実習記録の入力を、記録欄に振り分けてください。入力にない情報は作らないでください。該当しない欄は空文字にしてください。患者を特定できる情報は含めないでください。inputAgeは数字だけ、genderは「男性」か「女性」だけにしてください。A（アセスメント）とP（プラン）は振り分け対象外です。\n次のキーを持つJSONだけを返してください: '+fields.join(', ')+'\n\n基本情報: '+basic+'\n今日の様子: '+free;
+  try{
+    var text=await callAI(prompt,3000);
+    var clean=String(text).replace(/```json\n?/g,'').replace(/```\n?/g,'').trim();
+    var data; try{data=JSON.parse(clean);}catch(e){var m=clean.match(/\{[\s\S]*\}/); data=m?JSON.parse(m[0]):null;}
+    if(!data)throw new Error('AIの回答を読み取れませんでした。');
+    var n=0;
+    fields.forEach(function(f){
+      if(typeof data[f]!=='string'||!data[f].trim())return;
+      if(f==='gender'){if(typeof setGender==='function')setGender(data[f].trim());n++;return;}
+      var el=document.getElementById(f); if(el){el.value=data[f].trim();n++;el.dispatchEvent(new Event('input',{bubbles:true}));}
+    });
+    st.textContent=n+'項目に振り分けました。項目ごと入力で確認・修正し、AとPを自分の言葉で書いてください。';
+    ntSetMode('detail');
+  }catch(e){st.textContent='振り分けに失敗しました。'+(e&&e.message?e.message:'');}
+  btn.disabled=false;
+}
+var ntChatStarted=false,ntChatStep=0,ntChatAnswers=[];
+var NT_CHAT_QS=[
+ 'まず基本情報を教えてください。性別・年齢（年代でOK）・疾患・今日のテーマなどです。',
+ '患者さんは何と言っていましたか。言葉や訴えを教えてください（S）。',
+ 'バイタルサインや観察した様子を教えてください（O）。',
+ '食事・排泄・移動など、生活の様子はどうでしたか。',
+ '今日学んだこと・気づいたことは何ですか。',
+ '明日への課題があれば教えてください。'
+];
+function ntChatBubble(text,me){
+  var log=document.getElementById('ntChatLog');var d=document.createElement('div');
+  d.style.cssText='max-width:85%;padding:10px 12px;border-radius:14px;line-height:1.6;font-size:14px;'+(me?'align-self:flex-end;background:#0a7a6a;color:#fff;':'align-self:flex-start;background:#eef6f3;');
+  d.textContent=(me?'':'ばんそうさん：')+text;log.appendChild(d);log.scrollTop=log.scrollHeight;
+}
+function ntStartChat(){ntChatStarted=true;ntChatStep=0;ntChatAnswers=[];document.getElementById('ntChatLog').innerHTML='';ntChatBubble('一緒に記録を整理しましょう。分からないところは空のまま「次へ」で大丈夫です。');ntChatBubble(NT_CHAT_QS[0]);}
+function ntChatAnswer(){
+  var inp=document.getElementById('ntChatInput');var v=inp.value.trim();inp.value='';
+  if(v)ntChatBubble(v,true);
+  ntChatAnswers.push(v);ntChatStep++;
+  if(ntChatStep<NT_CHAT_QS.length){ntChatBubble(NT_CHAT_QS[ntChatStep]);return;}
+  ntChatBubble('ありがとうございます。集めた内容を記録欄に振り分けますね。');
+  document.getElementById('ntEasyBasic').value=ntChatAnswers[0]||'';
+  document.getElementById('ntEasyFree').value=ntChatAnswers.slice(1).filter(Boolean).join('\n');
+  ntSetMode('easy');ntSortEasy();
+}
+function ntChatVoice(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var st=document.getElementById('ntChatStatus');
+  if(!SR){st.textContent='このブラウザでは音声入力が使えません。キーボードのマイクを使ってください。';return;}
+  var r=new SR();r.lang='ja-JP';r.interimResults=false;
+  st.textContent='聞いています…話してください。';
+  r.onresult=function(e){document.getElementById('ntChatInput').value=e.results[0][0].transcript;st.textContent='';};
+  r.onerror=function(){st.textContent='音声を読み取れませんでした。もう一度試すか、入力してください。';};
+  r.start();
+}
+
 async function callAI(prompt, maxTokens = 3000) {
   const apiKey = aiSettings.apiKey;
   const model = GEMINI_MODELS.some(m => m.value === aiSettings.model) ? aiSettings.model : 'gemini-3.5-flash-lite';
@@ -2363,6 +2457,5 @@ setTimeout(cleanup, 1000);
   evaluate();
 })();
 </script>
-<script data-goatcounter="https://kangobansou.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
