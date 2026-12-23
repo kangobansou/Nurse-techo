@@ -721,7 +721,8 @@ header:not(.series-header){background:transparent!important;color:var(--modern-t
         <textarea id="ntEasyBasic" rows="3" placeholder="例：性別：女性　年齢：70代　疾患：大腸がん術後3日目　テーマ：術後観察"></textarea></div>
         <div class="form-group"><label>今日の様子（自由入力）</label>
         <textarea id="ntEasyFree" rows="6" placeholder="例：「昨夜は痛みで眠れなかった」と訴え。BP128/76、体温37.2℃、SpO2 97%。食事5割。離床は介助で実施…"></textarea></div>
-        <button type="button" id="ntEasySortBtn" onclick="ntSortEasy()" style="width:100%;padding:14px;border:none;border-radius:10px;background:#0a7a6a;color:#fff;font-weight:700;cursor:pointer;">✨ AIで記録欄に振り分ける</button>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.6;margin:8px 0;cursor:pointer"><input type="checkbox" class="ai-consent-check" data-target="ntEasySortBtn" style="margin-top:3px;flex-shrink:0"><span>個人を特定できる情報を含んでいないこと、および出力を実際の患者への医療・看護判断に使用しないことを確認しました</span></label>
+<button type="button" id="ntEasySortBtn" onclick="ntSortEasy()" style="width:100%;padding:14px;border:none;border-radius:10px;background:#0a7a6a;color:#fff;font-weight:700;cursor:pointer;" disabled>✨ AIで記録欄に振り分ける</button>
         <div id="ntEasyStatus" style="font-size:13px;margin-top:8px;line-height:1.6;"></div>
       </div>
       <div id="ntChatSection" class="card" style="display:none;">
@@ -843,7 +844,8 @@ header:not(.series-header){background:transparent!important;color:var(--modern-t
               </div>
               <div class="ai-box-actions">
                 <button class="btn btn-outline btn-sm" id="copyAssessmentBtn" onclick="copyAiResult('assessment')" disabled>結果をコピー</button>
-                <button class="btn btn-ai btn-sm" id="assessmentBtn" onclick="runAssessment()">
+                <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.6;margin:8px 0;cursor:pointer"><input type="checkbox" class="ai-consent-check" data-target="assessmentBtn" style="margin-top:3px;flex-shrink:0"><span>個人を特定できる情報を含んでいないこと、および出力を実際の患者への医療・看護判断に使用しないことを確認しました</span></label>
+<button class="btn btn-ai btn-sm" id="assessmentBtn" onclick="runAssessment()" disabled>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
                   分析する
                 </button>
@@ -870,7 +872,8 @@ header:not(.series-header){background:transparent!important;color:var(--modern-t
               <div class="ai-box-actions">
                 <button class="btn btn-outline btn-sm" id="copyPlanBtn" onclick="copyAiResult('plan')" disabled>結果をコピー</button>
                 <button class="btn btn-outline btn-sm" id="importPlanBtn" onclick="importPlanToFields()" disabled>計画欄へ取り込む</button>
-                <button class="btn btn-ai btn-sm" id="planBtn" onclick="runPlan()">
+                <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.6;margin:8px 0;cursor:pointer"><input type="checkbox" class="ai-consent-check" data-target="planBtn" style="margin-top:3px;flex-shrink:0"><span>個人を特定できる情報を含んでいないこと、および出力を実際の患者への医療・看護判断に使用しないことを確認しました</span></label>
+<button class="btn btn-ai btn-sm" id="planBtn" onclick="runPlan()" disabled>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
                   プランを提案
                 </button>
@@ -1871,6 +1874,8 @@ function ntChatVoice(){
 }
 
 async function callAI(prompt, maxTokens = 3000) {
+  if(!window.__aiConsentOk || !window.__aiConsentOk()) throw new Error('同意チェックを確認してから実行してください。');
+  prompt += window.__AI_SAFETY__;
   const apiKey = aiSettings.apiKey;
   const model = GEMINI_MODELS.some(m => m.value === aiSettings.model) ? aiSettings.model : 'gemini-3.5-flash-lite';
   if (!apiKey) throw new Error('APIキーが設定されていません。「AI設定」タブで設定してください。');
