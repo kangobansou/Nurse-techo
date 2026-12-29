@@ -621,12 +621,12 @@ header:not(.series-header){background:transparent!important;color:var(--modern-t
 
 <!-- Bottom Nav (mobile) -->
 <nav class="bottom-nav" id="bottomNav">
-  <div class="bnav-item active" id="bnav-list" onclick="nav('list')">
+  <div class="bnav-item" id="bnav-list" onclick="nav('list')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
     <div class="bnav-dot"></div>
     記録一覧
   </div>
-  <div class="bnav-item" id="bnav-new" onclick="nav('new')">
+  <div class="bnav-item active" id="bnav-new" onclick="nav('new')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
     <div class="bnav-dot"></div>
     新規記録
@@ -651,11 +651,11 @@ header:not(.series-header){background:transparent!important;color:var(--modern-t
   <aside class="sidebar">
     <div class="sidebar-section">
       <div class="sidebar-label">メニュー</div>
-      <div class="nav-item active" id="nav-list" onclick="nav('list')">
+      <div class="nav-item" id="nav-list" onclick="nav('list')">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
         記録一覧
       </div>
-      <div class="nav-item" id="nav-new" onclick="nav('new')">
+      <div class="nav-item active" id="nav-new" onclick="nav('new')">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         新規記録
       </div>
@@ -672,7 +672,7 @@ header:not(.series-header){background:transparent!important;color:var(--modern-t
 
   <div class="main">
     <!-- LIST -->
-    <div class="page active" id="page-list">
+    <div class="page" id="page-list">
       <div class="page-header">
         <div>
           <div class="page-title">実習記録一覧</div>
@@ -700,7 +700,7 @@ header:not(.series-header){background:transparent!important;color:var(--modern-t
     </div>
 
     <!-- NEW RECORD -->
-    <div class="page" id="page-new">
+    <div class="page active" id="page-new">
       <div class="page-header">
         <div>
           <div class="page-title">新規実習記録</div>
