@@ -1860,7 +1860,7 @@ function ntChatAnswer(){
   ntChatBubble('ありがとうございます。集めた内容を記録欄に振り分けますね。');
   document.getElementById('ntEasyBasic').value=ntChatAnswers[0]||'';
   document.getElementById('ntEasyFree').value=ntChatAnswers.slice(1).filter(Boolean).join('\n');
-  ntSetMode('easy');ntSortEasy();
+  ntSortEasy();
 }
 function ntChatVoice(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -2493,5 +2493,5 @@ setTimeout(cleanup, 1000);
   sync();
 })();
 </script>
-<script>document.addEventListener('DOMContentLoaded',function(){try{var r=JSON.parse(localStorage.getItem('nurseRecords3')||'[]');if(Array.isArray(r)&&r.length&&typeof nav==='function')nav('list');}catch(e){}});</script></body>
+<script>document.addEventListener('DOMContentLoaded',function(){try{var r=JSON.parse(localStorage.getItem('nurseRecords3')||'[]');if(Array.isArray(r)&&r.length&&typeof nav==='function')nav('list');}catch(e){}});</script><script>document.addEventListener('DOMContentLoaded',function(){if(typeof ntSetMode==='function')ntSetMode('detail')});</script></body>
 </html>
